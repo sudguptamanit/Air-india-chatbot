@@ -1,25 +1,25 @@
 import os
 import streamlit as st
-from langchain_xai import ChatXAI
+from langchain_groq import ChatGroq  # CHANGE: Use Groq integration
 #from langchain_ollama import ChatOllama
 from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
 from langchain_core.prompts import PromptTemplate
 
 # ─── Page Config ───────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="PDF Q&A with Grok",
+    page_title="PDF Q&A with Groq",
     page_icon="📄",
     layout="wide"
 )
-XAI_API_KEY = "YOUR-KEY"
-os.environ["XAI_API_KEY"] = XAI_API_KEY
+GROQ_API_KEY = "YOUR-GROQ-KEY"  # CHANGE: Use Groq API key variable
+os.environ["GROQ_API_KEY"] = GROQ_API_KEY  # CHANGE: Set Groq API key in env
 
 # ─── Configuration ─────────────────────────────────────────────────────────
 # Best practice: use st.secrets or environment variable
-XAI_API_KEY = os.getenv("XAI_API_KEY") or st.secrets.get("XAI_API_KEY", "")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY", "")
 
-if not XAI_API_KEY:
-    st.error("XAI_API_KEY not found. Please set it in environment variables or .streamlit/secrets.toml")
+if not GROQ_API_KEY:
+    st.error("GROQ_API_KEY not found. Please set it in environment variables or .streamlit/secrets.toml")
     st.stop()
 
 PDF_FOLDER = "pdfs"           # ← change this to your actual folder
@@ -66,9 +66,9 @@ def load_documents():
 # ─── Cache LLM instance ────────────────────────────────────────────────────
 @st.cache_resource
 def get_llm():
-    return ChatXAI(
-        model="grok-4",
-        api_key=XAI_API_KEY,
+    return ChatGroq(
+        model="llama3-70b-8192",  # CHANGE: Use Groq model name
+        api_key=GROQ_API_KEY,
         temperature=0.15,
         max_tokens=2048,
         streaming=True
