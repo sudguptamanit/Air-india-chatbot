@@ -67,7 +67,7 @@ def load_documents():
 @st.cache_resource
 def get_llm():
     return ChatGroq(
-        model="llama3-70b-8192",  # CHANGE: Use Groq model name
+        model="sentence-transformers/all-MiniLM-L6-v2",  # CHANGE: Use Groq model name
         api_key=GROQ_API_KEY,
         temperature=0.15,
         max_tokens=2048,
